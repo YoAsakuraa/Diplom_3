@@ -1,5 +1,5 @@
 import io.github.bonigarcia.wdm.WebDriverManager;
-import org.example.WindowRegistrationLocator;
+import org.example.PageRegistration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -7,12 +7,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 
 public class RegistrationTest {
     private WebDriver driver;
-    private WindowRegistrationLocator windowRegistrationLocator; // только объявление
+    private PageRegistration pageRegistration;
 
     @BeforeEach
     public void setUp() {
@@ -20,9 +18,7 @@ public class RegistrationTest {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get("https://stellarburgers.nomoreparties.site/register");
-
-        // ✅ ХОРОШО: создаем ПОСЛЕ инициализации driver
-        windowRegistrationLocator = new WindowRegistrationLocator(driver);
+        pageRegistration = new PageRegistration(driver);
     }
     @AfterEach
     public void tearDown() {
@@ -33,14 +29,14 @@ public class RegistrationTest {
 
     @Test
     public void registerWithValidData() {
-        windowRegistrationLocator.registerWithValidData();
-        windowRegistrationLocator.checkRedirect();
+        pageRegistration.registerWithValidData();
+        pageRegistration.checkRedirect();
     }
 
     @Test
     public void registerWithInvalidPassword() {
-        windowRegistrationLocator.registerWithInvalidPassword();
-        String actual = windowRegistrationLocator.GetTextIncorrectPassword();
+        pageRegistration.registerWithInvalidPassword();
+        String actual = pageRegistration.GetTextIncorrectPassword();
         assertEquals("Минимальный пароль — шесть символов", actual,
                 "Текст ошибки не совпадает");
 
