@@ -3,13 +3,11 @@ package YandexBrowser;
 import Steps.CreatingUserSteps;
 import Steps.DeleteStep;
 import driver.YandexBrowserSetup;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import io.restassured.response.Response;
 import jdk.jfr.Description;
 import org.example.*;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 import static org.example.GenerateData.faker;
 import static org.example.PageForgotPassword.FORGOT_PASSWORD_URL_SIGN_IN_BUTTON;

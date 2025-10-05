@@ -18,8 +18,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ConversionTest {
     private WebDriver driver;
-    private PageLogin pageLogin;
-    private PageRegistration pageRegistration;
     private BaseMetods baseMetods;
     private SiteHeader siteHeader;
     private PageMain pageMain;

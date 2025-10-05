@@ -1,10 +1,7 @@
 package org.example;
 
 import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 
 public class PageMain extends BaseMetods {
     public static final String MAIN_URL_SIGN_IN_BUTTON = "https://stellarburgers.nomoreparties.site/";

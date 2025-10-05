@@ -27,13 +27,6 @@ public class PageRegistration extends BaseMetods {
         click(buttonRegistration);
     }
 
-    public void registerWithValidDataNotGeneration(String name , String email , String password) {
-        SendKeys(fieldName,name);
-        SendKeys(fieldEmail,email);
-        SendKeys(fieldPassword,password);
-        click(buttonRegistration);
-    }
-
     public void registerWithInvalidPassword() {
         String name = GenerateData.getName();
         String email = GenerateData.getEmail();

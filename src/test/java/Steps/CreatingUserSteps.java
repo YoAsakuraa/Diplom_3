@@ -1,7 +1,6 @@
 package Steps;
 
 import io.qameta.allure.Step;
-import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.example.GenerateData;
@@ -10,6 +9,8 @@ import org.openqa.selenium.WebDriver;
 import static io.restassured.RestAssured.given;
 
 public class CreatingUserSteps {
+
+
     public CreatingUserSteps(WebDriver driver) {
     }
 

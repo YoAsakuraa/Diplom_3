@@ -10,7 +10,7 @@ import static org.hamcrest.Matchers.equalTo;
 public class DeleteStep {
 
     @Step("Удаление пользователя")
-    public boolean deleteUser(String token) {
+    public void deleteUser(String token) {
         try {
             given()
                     .contentType(ContentType.JSON)
@@ -24,10 +24,8 @@ public class DeleteStep {
                     .body("message", equalTo("User successfully removed"));
 
             System.out.println("Пользователь успешно удален");
-            return true;
         } catch (Exception e) {
             System.out.println("Ошибка при удалении пользователя: " + e.getMessage());
-            return false;
         }
     }
 }
