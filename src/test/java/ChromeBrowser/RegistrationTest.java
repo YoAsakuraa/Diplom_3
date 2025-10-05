@@ -1,13 +1,11 @@
 package ChromeBrowser;
 
 import driver.ChromeBrowserSetup;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.example.PageRegistration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 import static org.example.PageLogin.LOGIN_URL_SIGN_IN_BUTTON;
 import static org.junit.jupiter.api.Assertions.assertEquals;
