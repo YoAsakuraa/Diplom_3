@@ -2,9 +2,8 @@ package org.example;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class PageRegistration extends BasePage {
+public class PageRegistration extends BaseMetods {
     public static final String REGISTRATION_URL_SIGN_IN_BUTTON = "https://stellarburgers.nomoreparties.site/register";
     private final By fieldName = By.xpath("//label[text()='Имя']/following-sibling::input");
     private final By fieldEmail = By.xpath("//label[text()='Email']/following-sibling::input");
@@ -53,9 +52,5 @@ public class PageRegistration extends BasePage {
         return getText(textIncorrectPassword);
     }
 
-    public void checkRedirect() {
-        // Ждем изменения URL
-        wait.until(ExpectedConditions.urlToBe("https://stellarburgers.nomoreparties.site/login"));
-        System.out.println("Произошел переход на другую страницу, регистрация успешна");
-    }
+
 }
