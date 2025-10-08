@@ -1,13 +1,15 @@
-package ChromeBrowser;
+package Test;
 
 import Steps.CreatingUserSteps;
 import Steps.DeleteStep;
-import driver.ChromeBrowserSetup;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import io.restassured.response.Response;
 import jdk.jfr.Description;
 import org.example.*;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.example.GenerateData.faker;
 import static org.example.PageForgotPassword.FORGOT_PASSWORD_URL_SIGN_IN_BUTTON;
@@ -33,7 +35,16 @@ public class LoginTest {
 
     @BeforeEach
     public void setUp() {
-        driver = ChromeBrowserSetup.createChromeDriver();
+        String browser = System.getProperty("browser", "yandex");
+        ChromeOptions options = new ChromeOptions();
+        if (browser.equals("yandex")) {
+            System.setProperty("webdriver.chrome.driver", "src/test/resources/chromedriver.exe");
+            options.setBinary("C:\\Users\\Admin\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe");
+        } else {
+            WebDriverManager.chromedriver().setup();
+        }
+        driver = new ChromeDriver(options);
+
         pageMain = new PageMain(driver);
         pageLogin = new PageLogin(driver);
         pageRegistration = new PageRegistration(driver);

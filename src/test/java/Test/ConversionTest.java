@@ -1,18 +1,21 @@
-package ChromeBrowser;
+package Test;
 
 import Steps.CreatingUserSteps;
 import Steps.DeleteStep;
-import driver.ChromeBrowserSetup;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import io.restassured.response.Response;
 import jdk.jfr.Description;
 import org.example.*;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.example.PageMain.MAIN_URL_SIGN_IN_BUTTON;
 import static org.example.PageProfile.PROFILE_URL_SIGN_IN_BUTTON;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ConversionTest {
@@ -28,13 +31,23 @@ public class ConversionTest {
 
     @BeforeEach
     public void setUp() {
-        driver = ChromeBrowserSetup.createChromeDriver();
+        String browser = System.getProperty("browser", "yandex");
+        ChromeOptions options = new ChromeOptions();
+        if (browser.equals("yandex")) {
+            System.setProperty("webdriver.chrome.driver", "src/test/resources/chromedriver.exe");
+            options.setBinary("C:\\Users\\Admin\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe");
+        } else {
+            WebDriverManager.chromedriver().setup();
+        }
+        driver = new ChromeDriver(options);
+
         baseMetods = new BaseMetods(driver);
         siteHeader = new SiteHeader(driver);
         pageMain = new PageMain(driver);
         creatingUserSteps = new CreatingUserSteps(driver);
         deleteStep = new DeleteStep();
 
+        // Восстанавливаем токен в localStorage если он есть
         if (authToken != null) {
             driver.get(MAIN_URL_SIGN_IN_BUTTON);
             ((JavascriptExecutor) driver)
